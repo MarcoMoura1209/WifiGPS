@@ -5,6 +5,7 @@ import androidx.room.Room
 import com.moura.wifigps.data.db.AppDatabase
 import com.moura.wifigps.data.db.WifiNetworkDao
 import com.moura.wifigps.data.repository.WifiRepository
+import com.moura.wifigps.util.crypto.PasswordCipher
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -31,6 +32,9 @@ object DatabaseModule {
         database.wifiNetworkDao()
 
     @Provides
-    fun provideWifiRepository(wifiNetworkDao: WifiNetworkDao): WifiRepository =
-        WifiRepository(wifiNetworkDao)
+    fun provideWifiRepository(
+        wifiNetworkDao: WifiNetworkDao,
+        passwordCipher: PasswordCipher
+    ): WifiRepository =
+        WifiRepository(wifiNetworkDao, passwordCipher)
 }

@@ -2,6 +2,7 @@ package com.moura.wifigps.data.repository
 
 import com.moura.wifigps.data.db.WifiNetworkDao
 import com.moura.wifigps.data.model.WifiNetwork
+import com.moura.wifigps.util.crypto.PasswordCipher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlin.math.atan2
@@ -10,10 +11,11 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 class WifiRepository(
-    private val wifiNetworkDao: WifiNetworkDao
+    private val wifiNetworkDao: WifiNetworkDao,
+    private val passwordCipher: PasswordCipher
 ) {
-    suspend fun insertNetwork(network: WifiNetwork): Long =
-        wifiNetworkDao.insert(network)
+    suspend fun insertNetwork(network: WifiNetwork, password: String?): Long =
+        wifiNetworkDao.insert(network.withEncryptedPassword(password))
 
     fun observeNetworks(): Flow<List<WifiNetwork>> =
         wifiNetworkDao.observeAll()
@@ -36,11 +38,23 @@ class WifiRepository(
     suspend fun getNetwork(id: Long): WifiNetwork? =
         wifiNetworkDao.getById(id)
 
-    suspend fun updateNetwork(network: WifiNetwork): Int =
-        wifiNetworkDao.update(network.copy(updatedAt = System.currentTimeMillis()))
+    suspend fun updateNetwork(network: WifiNetwork, password: String?): Int =
+        wifiNetworkDao.update(
+            network.withEncryptedPassword(password).copy(updatedAt = System.currentTimeMillis())
+        )
+
+    suspend fun getPassword(networkId: Long): String? =
+        wifiNetworkDao.getById(networkId)?.passwordEncrypted?.let(passwordCipher::decrypt)
 
     suspend fun deleteNetwork(network: WifiNetwork): Int =
         wifiNetworkDao.delete(network)
+
+    private fun WifiNetwork.withEncryptedPassword(password: String?): WifiNetwork =
+        copy(
+            passwordEncrypted = password
+                ?.takeIf(String::isNotEmpty)
+                ?.let(passwordCipher::encrypt)
+        )
 
     private fun distanceBetweenMeters(
         startLatitude: Double,
