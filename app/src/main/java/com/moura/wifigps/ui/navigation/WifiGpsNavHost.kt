@@ -27,7 +27,6 @@ fun WifiGpsNavHost(navController: NavHostController) {
         }
         composable(WifiGpsRoutes.REGISTRATION) {
             FormScreen(
-                networkId = null,
                 onBack = { navController.popBackStack() }
             )
         }
@@ -38,12 +37,8 @@ fun WifiGpsNavHost(navController: NavHostController) {
                     type = NavType.LongType
                 }
             )
-        ) { backStackEntry ->
-            val networkId = requireNotNull(backStackEntry.arguments) {
-                "O argumento networkId é obrigatório para editar uma rede."
-            }.getLong(WifiGpsRoutes.NETWORK_ID_ARGUMENT)
+        ) {
             FormScreen(
-                networkId = networkId,
                 onBack = { navController.popBackStack() }
             )
         }
