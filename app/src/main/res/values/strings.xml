@@ -3,10 +3,11 @@
     <string name="list_title">Redes Wi-Fi</string>
     <string name="registration_title">Novo cadastro</string>
     <string name="edit_registration_title">Editar rede</string>
-    <string name="list_placeholder">A lista de redes aparecerá aqui.</string>
+    <string name="list_empty_title">Nenhuma rede cadastrada</string>
+    <string name="list_empty_message">Cadastre sua primeira rede Wi-Fi para encontrá-la facilmente depois.</string>
+    <string name="list_loading">Carregando redes Wi-Fi…</string>
     <string name="registration_placeholder">Formulário de cadastro em construção.</string>
     <string name="edit_registration_placeholder">Formulário de edição em construção.</string>
     <string name="action_add_network">Cadastrar rede</string>
-    <string name="action_edit_example">Editar rede de exemplo</string>
     <string name="action_back">Voltar</string>
 </resources>
