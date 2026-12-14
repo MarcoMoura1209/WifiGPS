@@ -6,19 +6,19 @@ São 11 sprints de duas semanas: o MVP fica pronto em 21/02/2027 e a publicaçã
 
 Ponto de partida: a camada de dados, a criptografia e o Hilt estão prontos e o build passa. Faltam telas, navegação, localização e exportação. A duração das sprints é uma premissa, a ajustar conforme o tempo disponível por semana.
 
-| Sprint | Período | Entrega | Etapa |
-| --- | --- | --- | --- |
-| 1 | 14/12 a 27/12/2026 | Lista e cadastro de redes | MVP |
-| 2 | 28/12/2026 a 10/01/2027 | Localização e distância | MVP |
-| 3 | 11/01 a 24/01/2027 | Seta de direção e senhas | MVP |
-| 4 | 25/01 a 07/02/2027 | Exportar e importar | MVP |
-| 5 | 08/02 a 21/02/2027 | Estabilização e versão 1.0 | MVP |
-| 6 | 22/02 a 07/03/2027 | Abrir em mapas e biometria | Extras |
-| 7 | 08/03 a 21/03/2027 | Mapa offline | Extras |
-| 8 | 22/03 a 04/04/2027 | Conectar pelo app | Extras |
-| 9 | 05/04 a 18/04/2027 | Captura automática | Fase 2 |
-| 10 | 19/04 a 02/05/2027 | Preparação e teste fechado | Fase 3 |
-| 11 | 03/05 a 16/05/2027 | Publicação | Fase 3 |
+| Sprint | Período                | Entrega                       | Etapa  |
+| ------ | ----------------------- | ----------------------------- | ------ |
+| 1      | 14/12 a 27/12/2026      | Lista e cadastro de redes     | MVP    |
+| 2      | 28/12/2026 a 10/01/2027 | Localização e distância    | MVP    |
+| 3      | 11/01 a 24/01/2027      | Seta de direção e senhas    | MVP    |
+| 4      | 25/01 a 07/02/2027      | Exportar e importar           | MVP    |
+| 5      | 08/02 a 21/02/2027      | Estabilização e versão 1.0 | MVP    |
+| 6      | 22/02 a 07/03/2027      | Abrir em mapas e biometria    | Extras |
+| 7      | 08/03 a 21/03/2027      | Mapa offline                  | Extras |
+| 8      | 22/03 a 04/04/2027      | Conectar pelo app             | Extras |
+| 9      | 05/04 a 18/04/2027      | Captura automática           | Fase 2 |
+| 10     | 19/04 a 02/05/2027      | Preparação e teste fechado  | Fase 3 |
+| 11     | 03/05 a 16/05/2027      | Publicação                  | Fase 3 |
 
 ## MVP (sprints 1 a 5)
 
@@ -26,8 +26,8 @@ Cada sprint termina com o app rodando em um celular real.
 
 ### Sprint 1: lista e cadastro
 
-- [ ] Configurar `JAVA_HOME` permanente no Windows
-- [ ] Montar o tema e a navegação com Navigation Compose
+- [X] Configurar `JAVA_HOME` permanente no Windows
+- [X] Montar o tema e a navegação com Navigation Compose
 - [ ] Criar a tela de lista, com estado vazio
 - [ ] Criar a tela de cadastro e edição, com coordenadas digitadas (RF01, RF02)
 - [ ] Editar e excluir redes (RF03)
@@ -111,11 +111,11 @@ Apps novos precisam ter como alvo a API 36 ou superior ([regra atual](https://su
 
 ## Riscos e decisões pendentes
 
-| Tema | O que decidir ou acompanhar | Até quando |
-| --- | --- | --- |
-| Senhas no JSON | Texto puro ou protegidas por senha de exportação (a senha do Keystore não serve em outro aparelho) | Sprint 4 |
-| Redes já salvas no celular | O app não deve contar com a leitura das redes e senhas salvas no Android; o cadastro é manual ou da rede conectada | Sprint 1 |
-| Busca por endereço | Decidir se entra no MVP; exige internet no cadastro | Sprint 2 |
-| Localização em segundo plano | Se a captura automática precisar dela, a revisão da Play Store fica mais exigente | Sprint 9 |
-| Testadores | Reunir pelo menos 12 pessoas com Android, de preferência mais | Sprint 10 |
-| Prazo | Feriados de fim de ano e Carnaval podem atrasar as sprints 1, 2 e 5 | Revisar a cada sprint |
+| Tema                           | O que decidir ou acompanhar                                                                                          | Até quando           |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| Senhas no JSON                 | Texto puro ou protegidas por senha de exportação (a senha do Keystore não serve em outro aparelho)                | Sprint 4              |
+| Redes já salvas no celular    | O app não deve contar com a leitura das redes e senhas salvas no Android; o cadastro é manual ou da rede conectada | Sprint 1              |
+| Busca por endereço            | Decidir se entra no MVP; exige internet no cadastro                                                                  | Sprint 2              |
+| Localização em segundo plano | Se a captura automática precisar dela, a revisão da Play Store fica mais exigente                                  | Sprint 9              |
+| Testadores                     | Reunir pelo menos 12 pessoas com Android, de preferência mais                                                       | Sprint 10             |
+| Prazo                          | Feriados de fim de ano e Carnaval podem atrasar as sprints 1, 2 e 5                                                  | Revisar a cada sprint |
