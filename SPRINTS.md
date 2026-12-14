@@ -29,7 +29,7 @@ Cada sprint termina com o app rodando em um celular real.
 - [X] Configurar `JAVA_HOME` permanente no Windows
 - [X] Montar o tema e a navegação com Navigation Compose
 - [X] Criar a tela de lista, com estado vazio
-- [ ] Criar a tela de cadastro e edição, com coordenadas digitadas (RF01, RF02)
+- [X] Criar a tela de cadastro e edição, com coordenadas digitadas (RF01, RF02)
 - [ ] Editar e excluir redes (RF03)
 
 Pronto quando: uma rede cadastrada continua na lista após fechar o app.
